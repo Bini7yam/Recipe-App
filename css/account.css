@@ -1,0 +1,337 @@
+:root {
+    --grid-width: calc(200px + 50vw);
+    --grid-min-width: auto;
+    --grid-max-width: 100%;
+}
+header { margin-bottom: 3rem;}
+main {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    margin-block: 6rem;
+}
+.display {
+    display: flex;
+    flex-flow: column;
+    row-gap: 1rem;
+}
+.top-pic {
+    width: var(--grid-width);
+    max-width: var(--grid-max-width);
+    height: 200px;
+    grid-area: tp;
+    position: relative;
+    display: grid;
+    place-content: center;
+    overflow: hidden;
+}
+.top-pic:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url(../images/pexels-valeriia-miller-2680526.jpg);
+    background-size: cover;
+    background-position: right;
+    filter: brightness(80%);
+    scale: 1.025;
+    z-index: -1;
+    transition: scale 0.2s ease;
+}
+.user-info {
+    width: 100%;
+    display: flex;
+    flex-flow: column nowrap;
+    letter-spacing: 1px;
+}
+.user-info .img {
+    display: flex;
+    justify-content: center;
+}
+
+.user-info p {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 1rem;
+    font-size: 1.1rem;
+    border-bottom: 1px solid #444;
+    color: #333;
+}
+.history{
+    display: grid; 
+    grid-template-rows: 0fr;
+    padding: 17px 0 0 0.5rem;
+    position: relative;
+    transition: grid-template-rows 0.5s ease-out;
+    margin-top: 1rem;
+}
+p.name span.right {
+    text-transform: capitalize;
+}
+.history ul {
+    overflow: hidden;
+}
+.history input[type="checkbox"] {
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    appearance: none;
+    -moz-appearance: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: url(../icons/computer-icons-history-symbol-previous-button-95f22b06b743595c1ac0c3ae2b7307a6.png) center;
+    background-size: cover;
+    z-index: 2;
+}
+.history:has(input:checked){
+    grid-template-rows: 1fr;
+}
+.history:has(input:checked) li{
+    opacity: 1;
+}
+.history li {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid #888;
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+    letter-spacing: 1px;
+}
+.history li:last-child{
+    padding-bottom: 1.5rem;
+    border: none;
+}
+.history .clear-history {
+    position: absolute;
+    top: 0;
+    right: 0;
+    border: none;
+    border-radius: 5px;
+    background: rgba(0,0,0,0.05);
+    padding: 0.5rem 0.7rem;
+    font-size: 0.96rem;
+    cursor: pointer;
+}
+.history .clear-history:hover {
+    background: rgba(0,0,0,0.15);
+    
+}
+span.date {
+    position: relative;
+}
+span.date img {
+    position: relative;
+    inset: 10% 0 10% auto;
+    height: 1.1rem;
+    margin-left: 0.5rem;
+    filter: invert(0.35);
+    cursor: pointer;
+}
+span.date img:hover{
+    filter: invert(0);
+}
+.top-pic:hover:before{
+    scale: 1;
+}
+.top-pic p {
+    color: white;
+    font-size: calc(1.7rem + 2vw);
+    text-transform: capitalize;
+    font-weight: lighter
+}
+.display-bottom {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    width: var(--grid-width);
+    max-width: var(--grid-max-width);
+    gap: 1rem;
+}
+.display-bottom .saved-icon {
+    width: 100%;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    letter-spacing: 1px;
+}
+.saved-icon .img{
+    width: 30px;
+    height: 100%;
+    background: url(../icons/saved.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+.sample-foods {
+    flex-grow: 0.5;
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: all 0.3s ease-out;
+}
+.sample-foods:only-child {
+    flex-grow: 0.5;
+}
+.sample-foods .img {
+    background: #e7e7e7;
+    height: 150px;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+}
+.sample-foods span.delete-meal{
+    position: absolute;
+    inset: 0 0 0 0;
+    padding: 0.35rem;
+    background-image: linear-gradient(rgba(0,0,0,0.4), transparent);
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+}
+.sample-foods:hover span.delete-meal img{
+    translate: 0 0;
+}
+span.delete-meal img {
+    width: 23px;
+    filter: invert(1);
+    cursor: pointer;
+    /* display: none; */
+    transition: all 0.2s ease-out;
+    translate: calc(100% + 0.4rem) 0;
+}
+span.delete-meal img:hover {
+    width: 28px;
+}
+.sample-foods-detail{
+    padding-block: 0.7rem;
+    text-transform: capitalize;
+    padding-left: 0.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: space-between;
+}
+.sample-foods-detail .title{
+    font-size: 1.1rem;
+    font-weight: bolder;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    -webkit-line-clamp: 1;
+}
+.sample-foods-detail .buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 5%;
+}
+.sample-foods-minor-detail * {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    white-space: wrap;
+    flex-basis: 33.3333%;
+    border-right: 1px solid #333;
+    padding-inline: 0.3rem;
+}
+.sample-foods-minor-detail *:last-child{
+    border: none;
+}
+.sample-foods-minor-detail{
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    width: 100%;
+    justify-content: space-around;
+}
+.sample-foods-detail button.show {
+    border: none;
+    outline: none;
+    padding: 0.4rem 0.7rem;
+    background: #333;
+    font-size: 1rem;
+    text-transform: capitalize;
+    color: white;
+    margin-top: 0.7rem;
+    cursor: pointer;
+    flex-grow: 1;
+    transition: all 0.15s ease;
+}
+.sample-foods-detail button.show:hover {
+    background: #000;
+}
+.skeleton button.show {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+.skeleton button.show:hover {
+    background: #333;
+}
+.skeleton.sample-foods .img,.skeleton.sample-foods .sample-foods-detail .title{
+    background: #d0d0d0;
+    position: relative;
+    overflow: hidden;
+}
+.skeleton.sample-foods .sample-foods-detail .title {
+    height: 1.1rem;
+}
+.skeleton.sample-foods .sample-foods-minor-detail {
+    display: none;
+}
+.skeleton.sample-foods .img::before,.skeleton.sample-foods .sample-foods-detail .title::before{
+    position: absolute;
+    content: '';
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: -100%;
+    background: linear-gradient(to right, transparent 20%, #efefef 80%, transparent);
+    animation: skeleton 0.8s linear infinite;
+}
+@keyframes skeleton {
+    to {
+        left: 500%
+    }
+}
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    background: #222;
+    padding-block: 1.5rem;
+    justify-content: space-around;
+    gap: 2rem;
+}
+footer * {
+    flex-shrink: 0;
+}
+footer a {
+    text-decoration: none;
+    color: #fff;
+    padding: 0.6rem 0.9rem;
+    background: #333;
+    border: 1px solid #444;
+    font-size: 1rem;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.1s ease-out;
+}
+footer a:hover {
+    background: #3e3e3e;
+}
+footer p.foot {
+    width: 100%;
+    color: #ccc;
+    text-align: center;
+}
+a.account {
+    visibility: hidden;
+}
